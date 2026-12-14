@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#1d2b4a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Hand and Foot</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icon192.png">
+<link rel="apple-touch-icon" href="img/icon192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="top"></header>
+  <section id="opps"></section>
+  <section class="melds" id="m1"></section>
+  <section id="center">
+    <div id="stock" class="pile"></div>
+    <div id="msg"></div>
+    <div id="discard" class="pile"></div>
+  </section>
+  <section class="melds" id="m0"></section>
+  <section id="staged"></section>
+  <section id="hand"></section>
+  <nav id="bar">
+    <button id="bMeld">Meld</button>
+    <button id="bDiscard">Discard</button>
+    <button id="bClear">Clear</button>
+    <button id="bMenu">☰</button>
+  </nav>
+</div>
+<div id="overlay" hidden></div>
+<script type="module" src="src/ui.js"></script>
+</body>
+</html>
