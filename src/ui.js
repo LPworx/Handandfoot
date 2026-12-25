@@ -10,7 +10,7 @@ let st = load() || newGame();
 let sel = new Set(), staged = [], note = '', botTimer = 0;
 
 function load() { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } }
-const save = () => localStorage.setItem(KEY, JSON.stringify(st));
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch { /* storage is full or blocked */ } };
 
 const SEQ = ['3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A', '2', 'X'];
 const ORDER = r => SEQ.indexOf(r);
@@ -22,7 +22,7 @@ function say(m) { note = m; }
 function run(a) {
   const r = act(st, ME, a);
   if (!r.ok) { say(r.error); render(); return false; }
-  sel.clear(); staged = []; say(''); save(); render(); schedule();
+  sel.clear(); staged = []; say(r.passed || ''); save(); render(); schedule();
   return true;
 }
 

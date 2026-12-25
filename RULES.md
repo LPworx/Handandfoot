@@ -73,6 +73,7 @@ Cards taken from the discard pile count toward the minimum only through the meld
 - The player must already be playing from the foot.
 - The player melds every card, or melds all but one and discards it. A wild cannot be the final discard.
 - Going out ends the round at once. The team gets +100.
+- A player whose only card may not be discarded, because the team cannot go out or the card is wild, keeps it and the turn passes.
 - If the stock runs out, the round ends with no one going out.
 
 ## Card values

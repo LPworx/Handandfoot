@@ -234,9 +234,12 @@ export function act(st, pi, a) {
     const i = p.hand.findIndex(c => c.id === a.id);
     if (i < 0) return err('Card not in hand.');
     const c = p.hand[i];
-    if (p.hand.length === 1 && p.inFoot) {
-      if (!canGoOut(st, t)) return err('Your team cannot go out yet.');
-      if (isWild(c)) return err('Cannot go out on a wild.');
+    // A last card that may not be discarded stays in hand and the turn passes, so play never locks up.
+    if (p.hand.length === 1 && p.inFoot && (!canGoOut(st, t) || isWild(c))) {
+      st.turn = (st.turn + 1) % 4;
+      st.phase = 'draw';
+      log(st, `${name(pi)} kept the last card.`);
+      return { ok: true, passed: isWild(c) ? 'You cannot go out on a wild, so you kept it.' : 'Your team cannot go out yet, so you kept your last card.' };
     }
     p.hand.splice(i, 1);
     st.discard.push(c);
